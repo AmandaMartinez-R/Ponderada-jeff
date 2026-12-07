@@ -13,3 +13,49 @@ O abM pede para identificar a letra que aparece `gap` posições antes do marcad
 5. **Validei o código e rodei os experimentos.** Os 20 testes passaram. Em seguida, executei as 14 células de código com minha matrícula. O notebook reúne o modelo sem posição, a variação de escala, o teste de posições inéditas do `M`, os mapas de atenção, o teste de troca e a comparação com a RNN simples e a LSTM em 16 e 40 tokens. O notebook guarda as saídas e o JSON reúne as métricas. [`testes/`](testes/) · [`ponderada.ipynb`](ponderada.ipynb) · [`resultados.json`](resultados.json)
 
 Na configuração do starter, os embeddings têm dimensão 32 e o encoder tem dois blocos, cada um com duas cabeças e uma rede feed-forward de dimensão interna 64. O treino usou Adam, entropia cruzada, taxa de aprendizagem `0,003`, lote de 128 e 30 épocas por modelo.
+
+## Instalação e execução
+
+### Ambiente e testes
+
+Na raiz do repositório, crie um ambiente virtual e instale PyTorch, NumPy, Matplotlib, pytest e Jupyter a partir do arquivo de dependências. O comando da suíte é `python -m pytest testes -q`, usando o Python do ambiente virtual. [`requirements.txt`](requirements.txt)
+
+**Windows (PowerShell)**
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pytest testes -q
+```
+
+**Linux ou macOS**
+
+```sh
+python3 -m venv .venv
+./.venv/bin/python -m pip install -r requirements.txt
+./.venv/bin/python -m pytest testes -q
+```
+
+### Notebook
+
+Abra `ponderada.ipynb` no Jupyter com o kernel do ambiente virtual. A primeira célula já contém minha matrícula. Use **Run All** para executar as células em ordem e salve o notebook ao final. Para fazer o mesmo pelo terminal, a partir da raiz do projeto, rode um dos comandos abaixo. As variáveis de ambiente configuram as quatro threads de CPU usadas na execução registrada.
+
+**Windows (PowerShell)**
+
+```powershell
+$env:OMP_NUM_THREADS = '4'
+$env:MKL_NUM_THREADS = '4'
+.\.venv\Scripts\python.exe -m nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=-1 ponderada.ipynb
+```
+
+**Linux ou macOS**
+
+```sh
+OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 ./.venv/bin/python -m nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=-1 ponderada.ipynb
+```
+
+Uma nova execução salva as novas saídas no notebook e sobrescreve `resultados.json`. A execução registrada levou 5,3 minutos em CPU, com Python 3.12.10 e PyTorch 2.15.0+cpu.
+
+### Caderno
+
+O caderno HTML distribuído com a atividade abre diretamente no navegador. Os quadros com dados do experimento usam os números da última célula do notebook. O `gap` e o `k` aparecem na seção 0. Após o preenchimento individual, o botão **Baixar PDF** abre a impressão do navegador com o registro de preenchimento. O PDF da entrega é salvo na raiz do repositório como `caderno.pdf`.
